@@ -1,29 +1,49 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>BotArena — replayable sealed-bid duel arena</title>
-<link rel="stylesheet" href="style.css"></head>
+<link rel="stylesheet" href="style.css">
+</head>
 <body>
 <header>
-  <div class="brand"><h1>⚔ BOTARENA</h1><p>sealed-bid delivery duels · deterministic replay</p></div>
-  <div class="seedhash"><span>SEED <b id="seedBig">123</b></span><span>LOG HASH <b id="hashBig">#—</b></span></div>
+  <div class="brand">
+    <h1>⚔ BOTARENA</h1>
+    <p>sealed-bid delivery duels · deterministic replay</p>
+  </div>
+  <div class="seedhash">
+    <span>SEED <b id="seedBig">123</b></span>
+    <span>LOG HASH <b id="hashBig">#—</b></span>
+  </div>
   <nav id="tabs">
-    <button data-tab="arena" class="on">1 Arena</button><button data-tab="replay">2 Replay</button>
-    <button data-tab="board">3 Leaderboard</button><button data-tab="versions">4 Versions</button>
+    <button data-tab="arena" class="on">1 Arena</button>
+    <button data-tab="replay">2 Replay</button>
+    <button data-tab="board">3 Leaderboard</button>
+    <button data-tab="versions">4 Versions</button>
     <button data-tab="dev">5 Developer</button>
   </nav>
 </header>
-<div class="rules">30 orders · size 1–5 · ceiling 8–28 pts · each bot starts <b>24 capacity</b> · cost <b>3 pts/unit</b> ·
-  valid bid: integer <b>&gt; cost</b> and <b>≤ ceiling</b> · <b>lowest valid bid wins</b> · equal bids → <b>Seat A</b> (fixed) ·
-  winner earns <b>bid − cost</b> · no valid bid → nobody · same orders played <b>twice, seats swapped</b></div>
+
+<div class="rules">
+  30 orders · size 1–5 · ceiling 8–28 pts · each bot starts
+  <b>24 capacity</b> · cost <b>3 pts/unit</b> · valid bid: integer
+  <b>&gt; cost</b> and <b>≤ ceiling</b> · <b>lowest valid bid wins</b> ·
+  equal bids → <b>Seat A</b> (fixed) · winner earns <b>bid − cost</b> ·
+  no valid bid → nobody · same orders played <b>twice, seats swapped</b>
+</div>
 
 <main>
 <section id="screen-arena" class="screen on">
   <div class="controls">
-    <label>Bot X <select id="botX"></select></label><label>Bot Y <select id="botY"></select></label>
+    <label>Bot X <select id="botX"></select></label>
+    <label>Bot Y <select id="botY"></select></label>
     <label>Seed <input id="seedIn" value="123" size="7"></label>
     <button id="newDuel" class="primary">▶ New duel</button>
-    <button id="playBtn">⏵ Play</button><button id="pauseBtn">⏸ Pause</button>
-    <button id="backBtn">◀ Step back</button><button id="fwdBtn">Step forward ▶</button>
+    <button id="playBtn">⏵ Play</button>
+    <button id="pauseBtn">⏸ Pause</button>
+    <button id="backBtn">◀ Step back</button>
+    <button id="fwdBtn">Step forward ▶</button>
     <span id="cursorLabel" class="pill"></span>
   </div>
   <div id="arenaView"></div>
@@ -33,29 +53,51 @@
   <div class="controls">
     <label>Replay seed <input id="replaySeed" value="123" size="7"></label>
     <button id="openReplay" class="primary">Open replay from seed</button>
-    <button id="rBack">◀ Prev order</button><button id="rFwd">Next order ▶</button>
+    <button id="rBack">◀ Prev order</button>
+    <button id="rFwd">Next order ▶</button>
     <input id="rSlider" type="range" min="0" max="60" value="41">
     <span id="rLabel" class="pill"></span>
   </div>
-  <div class="replayHash">SEED <b id="rSeed">123</b> · DUEL-LOG HASH <b id="rHash">#—</b> · same seed + same bots = same log, every time</div>
-  <div id="replayView"></div>
+  <div class="replayHash">
+    SEED <b id="rSeed">123</b> · DUEL-LOG HASH <b id="rHash">#—</b> ·
+    same seed + same bots = same log, every time
+  </div>
   <div id="whyBox" class="why"></div>
+  <div id="replayView"></div>
 </section>
 
-<section id="screen-board" class="screen"><div id="boardView"></div></section>
-<section id="screen-versions" class="screen"><div id="versionsView"></div></section>
+<section id="screen-board" class="screen">
+  <div id="boardView"></div>
+</section>
+
+<section id="screen-versions" class="screen">
+  <div id="versionsView"></div>
+</section>
 
 <section id="screen-dev" class="screen">
   <div class="devGrid">
-    <div><h2>Bot interface</h2><pre id="botDoc"></pre></div>
-    <div><h2>Duel-log JSON export / import</h2>
-      <div class="controls"><button id="exportBtn" class="primary">Export current duel log</button>
-      <button id="importBtn">Import &amp; verify hash</button><span id="importMsg" class="pill"></span></div>
-      <textarea id="logJson" rows="18" spellcheck="false" placeholder="Exported duel log JSON appears here — paste a log and import it to replay it."></textarea>
+    <div>
+      <h2>Bot interface</h2>
+      <pre id="botDoc"></pre>
+    </div>
+    <div>
+      <h2>Duel-log JSON export / import</h2>
+      <div class="controls">
+        <button id="exportBtn" class="primary">Export current duel log</button>
+        <button id="importBtn">Import &amp; verify hash</button>
+        <span id="importMsg" class="pill"></span>
+      </div>
+      <textarea id="logJson" rows="18" spellcheck="false"
+        placeholder="Exported duel log JSON appears here — paste a log and import it to replay it."></textarea>
     </div>
   </div>
 </section>
 </main>
-<footer>BotArena runs fully offline from its own files — no network, no accounts, no real money. Points are just points.</footer>
+
+<footer>
+  BotArena runs fully offline from its own files — no network, no
+  accounts, no real money. Points are just points.
+</footer>
 <script type="module" src="src/app.js"></script>
-</body></html>
+</body>
+</html>
